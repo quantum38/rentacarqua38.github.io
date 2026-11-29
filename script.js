@@ -71,18 +71,37 @@ function updateTotal() {
 [select, startEl, endEl].forEach(el => el.addEventListener("change", updateTotal));
 startEl.addEventListener("change", () => { endEl.min = startEl.value || today; });
 
-// 7. Slanje forme (demo: nema pravog servera, samo provera i poruka)
+// 7. Priprema zahteva za slanje iz aplikacije za mejl
 document.getElementById("booking").addEventListener("submit", e => {
   e.preventDefault();
   msg.className = "msg";
   const fields = ["start", "end", "name", "phone"].map(id => document.getElementById(id));
   fields.forEach(f => f.classList.toggle("bad", !f.value.trim()));
   if (fields.some(f => !f.value.trim())) { msg.textContent = "Popunite sva polja."; return; }
-  if (!updateTotal()) { startEl.classList.add("bad"); endEl.classList.add("bad"); msg.textContent = "Datum povratka mora biti posle preuzimanja."; return; }
-  msg.className = "msg ok";
-  msg.textContent = `Hvala, ${fields[2].value.trim()}! Javićemo vam se na ${fields[3].value.trim()} radi potvrde.`;
-  e.target.reset();
-  totalEl.textContent = "–";
+  if (startEl.validity.rangeUnderflow) {
+    startEl.classList.add("bad");
+    msg.textContent = "Izaberite datum preuzimanja koji nije prošao.";
+    return;
+  }
+  if (!updateTotal()) {
+    startEl.classList.add("bad");
+    endEl.classList.add("bad");
+    msg.textContent = "Datum povratka mora biti posle preuzimanja.";
+    return;
+  }
+
+  const subject = encodeURIComponent("Dnd X — zahtev za rezervaciju");
+  const body = encodeURIComponent([
+    "Vozilo: " + select.value,
+    "Preuzimanje: " + startEl.value,
+    "Povratak: " + endEl.value,
+    "Ime i prezime: " + fields[2].value.trim(),
+    "Telefon: " + fields[3].value.trim(),
+    "Ukupna cena: " + totalEl.textContent
+  ].join("\r\n"));
+
+  msg.textContent = "Pregledajte zahtev u aplikaciji za mejl i tamo kliknite Pošalji.";
+  window.location.href = "mailto:tomica.medan@gmail.com?subject=" + subject + "&body=" + body;
 });
 
 renderFleet("Svi");
