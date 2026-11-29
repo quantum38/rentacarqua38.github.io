@@ -39,7 +39,7 @@ header {
 }
 @supports (backdrop-filter: blur(12px)) {
   header {
-    background: color-mix(in srgb, var(--chrome) 91%, transparent);
+    background: color-mix(in srgb, var(--chrome) 80%, transparent);
     backdrop-filter: blur(12px);
   }
 }
@@ -188,6 +188,40 @@ input, select { width: 100%; min-width: 0; }
 .logo:hover { opacity: .8; }
 
 /* Teme dele raspored, a menjaju paletu, tipografiju i završne detalje. */
+/* Dnd X je početna tema za nove posetioce. */
+:root[data-theme="dndx"] {
+  --bg: #0e131c;
+  --card: #18212e;
+  --ink: #f6f8fb;
+  --muted: #b6c2d2;
+  --line: #364355;
+  --accent: #ff8270;
+  --accent-dark: #ffa08d;
+  --accent-text: #ffab9b;
+  --focus: #ffc7b6;
+  --on-accent: #1b1416;
+  --chrome: #121a26;
+  --field: #111925;
+  --faint: #a5b4c8;
+  --car-glow: #243446;
+  --radius: 16px;
+  --display: "Sora", system-ui, sans-serif;
+  --h-weight: 800;
+  --h-style: normal;
+  --h-case: none;
+  --h-track: -.045em;
+  --h1-size: clamp(2.35rem, 5.4vw, 4rem);
+  --h1-lh: 1.08;
+  --h2-size: 1.85rem;
+  --panel-h2: 1.3rem;
+  --shadow: 0 18px 52px #05080d70;
+  --btn-shadow: 0 8px 22px #ff827026;
+  --hover-shadow: 0 14px 30px #05080d66;
+}
+:root[data-theme="dndx"] .hero {
+  background: radial-gradient(ellipse at 20% 35%, #1c293b, transparent 68%);
+}
+
 :root[data-theme="plava"] {
   color-scheme: light;
   --bg: #eef4fd;
