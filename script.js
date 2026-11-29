@@ -77,7 +77,7 @@ function formatDate(value) {
 }
 
 function parseDate(value) {
-  const input = value.trim();
+  const input = value.trim().replaceAll(".", "/");
   const parts = input.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
     || input.match(/^(\d{2})(\d{2})(\d{4})$/);
   if (!parts) return "";
@@ -127,6 +127,8 @@ document.getElementById("booking").addEventListener("submit", async e => {
     msg.textContent = "Unesite važeći datum u formatu dd/mm/yyyy.";
     return;
   }
+  startDisplay.value = formatDate(startEl.value);
+  endDisplay.value = formatDate(endEl.value);
   if (startEl.validity.rangeUnderflow) {
     startDisplay.classList.add("bad");
     msg.textContent = "Izaberite datum preuzimanja koji nije prošao.";
