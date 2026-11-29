@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Playfair+Display:wght@700&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body id="pocetna">
 
@@ -58,12 +58,20 @@
         <select id="carSelect" required></select>
       </label>
       <div class="row">
-        <label>Preuzimanje
-          <input type="date" id="start" required>
-        </label>
-        <label>Povratak
-          <input type="date" id="end" required>
-        </label>
+        <div class="date-field">
+          <label for="start-display">Preuzimanje</label>
+          <div class="date-control">
+            <input type="text" id="start-display" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" required>
+            <input type="date" class="date-picker" id="start" aria-label="Preuzimanje — kalendar">
+          </div>
+        </div>
+        <div class="date-field">
+          <label for="end-display">Povratak</label>
+          <div class="date-control">
+            <input type="text" id="end-display" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" required>
+            <input type="date" class="date-picker" id="end" aria-label="Povratak — kalendar">
+          </div>
+        </div>
       </div>
       <label>Ime i prezime
         <input type="text" id="name" placeholder="Petar Petrović" required>
@@ -134,6 +142,6 @@
   <p class="wrap demo">Demo projekat: Dnd X je firma napravljena za rent a car servis.</p>
 </footer>
 
-<script src="script.js?v=11"></script>
+<script src="script.js?v=12"></script>
 </body>
 </html>
