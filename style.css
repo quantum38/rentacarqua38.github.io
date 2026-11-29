@@ -218,8 +218,25 @@ input, select { width: 100%; min-width: 0; }
   --btn-shadow: 0 8px 22px #ff827026;
   --hover-shadow: 0 14px 30px #05080d66;
 }
-:root[data-theme="dndx"] .hero {
-  background: radial-gradient(ellipse at 20% 35%, #1c293b, transparent 68%);
+:root[data-theme="dndx"] { --hero-glow: #1c293b; }
+:root[data-theme="plava"] { --hero-glow: #dce9fc; }
+:root[data-theme="premium"] { --hero-glow: #24304b; }
+
+body {
+  background-image: radial-gradient(
+    ellipse clamp(340px, 52vw, 920px) 440px at 30% 385px,
+    var(--hero-glow, transparent), transparent 100%
+  );
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 800px) {
+  body {
+    background-image: radial-gradient(
+      ellipse 100% 380px at 35% 310px,
+      var(--hero-glow, transparent), transparent 100%
+    );
+  }
 }
 
 :root[data-theme="plava"] {
@@ -323,10 +340,8 @@ input, select { width: 100%; min-width: 0; }
 
 :root[data-theme]:not([data-theme="sport"]) header,
 :root[data-theme]:not([data-theme="sport"]) footer { border-width: 1px; border-color: var(--line); }
-:root[data-theme="plava"] .hero { background: radial-gradient(ellipse at 20% 40%, #dce9fc, transparent 65%); }
 :root[data-theme="minimalna"] .btn, :root[data-theme="minimalna"] .chip { border-radius: 999px; }
 :root[data-theme="minimalna"] .panel { border-top-width: 1px; }
-:root[data-theme="premium"] .hero { background: radial-gradient(ellipse at 18% 42%, #24304b, transparent 65%); }
 :root[data-theme="premium"] .why > div { border-left-width: 1px; }
 
 .theme-box { gap: 6px; min-width: 0; }
