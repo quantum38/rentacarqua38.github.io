@@ -17,7 +17,7 @@
   --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 94px; }
+html { scroll-behavior: smooth; scroll-padding-top: 82px; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.6; }
 a { color: inherit; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
@@ -28,10 +28,14 @@ h1, h2, .logo { font-family: var(--display); font-weight: var(--h-weight, 800); 
 
 header {
   position: sticky;
-  top: 0;
+  top: 10px;
   z-index: 10;
+  width: min(920px, calc(100% - 40px));
+  margin: 10px auto 0;
   background: var(--chrome);
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
 }
 @supports (backdrop-filter: blur(12px)) {
   header {
@@ -44,11 +48,12 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 78px;
+  min-height: 56px;
+  padding-inline: 18px;
 }
 .logo { display: flex; align-items: center; padding: 0; transition: opacity .2s; font-size: var(--logo-size, 1.7rem); text-decoration: none; }
 /* Logo je SVG sa currentColor: boja se menja preko --logo (po temi), a ako nije zadata, uzima se --accent */
-.logo svg { display: block; height: 58px; width: 122px; flex-shrink: 0; color: var(--logo, var(--accent)); }
+.logo svg { display: block; height: 42px; width: 90px; flex-shrink: 0; color: var(--logo, var(--accent)); }
 .site-nav {
   display: flex;
   align-items: center;
@@ -157,8 +162,9 @@ input, select { width: 100%; min-width: 0; }
 @media (max-width: 600px) {
   html { scroll-padding-top: 76px; }
   .wrap { padding: 0 16px; }
-  .bar { min-height: 64px; gap: 8px; }
-  .logo svg { height: 42px; width: 88px; }
+  header { top: 6px; width: calc(100% - 24px); margin-top: 6px; }
+  .bar { min-height: 54px; gap: 8px; padding-inline: 10px; }
+  .logo svg { height: 38px; width: 80px; }
   .site-nav { gap: 4px; }
   .site-nav a { padding-inline: 8px; font-size: .84rem; }
   .site-nav .nav-booking { gap: 5px; padding-inline: 10px; }
