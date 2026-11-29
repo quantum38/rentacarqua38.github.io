@@ -14,6 +14,8 @@ const fleet = document.getElementById("fleet");
 const select = document.getElementById("carSelect");
 const startEl = document.getElementById("start");
 const endEl = document.getElementById("end");
+const startDisplay = document.getElementById("start-display");
+const endDisplay = document.getElementById("end-display");
 const totalEl = document.getElementById("total");
 const msg = document.getElementById("msg");
 
@@ -55,7 +57,9 @@ fleet.addEventListener("click", e => {
 
 // 5. Forma: padajuća lista vozila i minimalni datum (danas)
 select.innerHTML = cars.map(c => `<option>${c.name}</option>`).join("");
-const today = new Date().toISOString().split("T")[0];
+const now = new Date();
+const twoDigits = value => String(value).padStart(2, "0");
+const today = [now.getFullYear(), twoDigits(now.getMonth() + 1), twoDigits(now.getDate())].join("-");
 startEl.min = endEl.min = today;
 
 // 6. Računanje cene: broj dana x cena po danu
@@ -68,8 +72,42 @@ function updateTotal() {
   totalEl.textContent = `${days * car.price} € (${days} ${days === 1 ? "dan" : "dana"})`;
   return days;
 }
-[select, startEl, endEl].forEach(el => el.addEventListener("change", updateTotal));
-startEl.addEventListener("change", () => { endEl.min = startEl.value || today; });
+function formatDate(value) {
+  return value ? value.split("-").reverse().join("/") : "";
+}
+
+function parseDate(value) {
+  const input = value.trim();
+  const parts = input.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
+    || input.match(/^(\d{2})(\d{2})(\d{4})$/);
+  if (!parts) return "";
+  const [, day, month, year] = parts;
+  const iso = [year, twoDigits(month), twoDigits(day)].join("-");
+  const date = new Date(iso);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === iso ? iso : "";
+}
+
+function refreshDates() {
+  endEl.min = startEl.value >= today ? startEl.value : today;
+  updateTotal();
+}
+
+select.addEventListener("change", updateTotal);
+for (const [display, calendar] of [[startDisplay, startEl], [endDisplay, endEl]]) {
+  display.addEventListener("input", () => {
+    calendar.value = parseDate(display.value);
+    display.classList.remove("bad");
+    refreshDates();
+  });
+  display.addEventListener("blur", () => {
+    if (calendar.value) display.value = formatDate(calendar.value);
+  });
+  calendar.addEventListener("change", () => {
+    display.value = formatDate(calendar.value);
+    display.classList.remove("bad");
+    refreshDates();
+  });
+}
 
 // 7. Slanje zahteva za rezervaciju preko Formspree
 document.getElementById("booking").addEventListener("submit", async e => {
@@ -78,17 +116,25 @@ document.getElementById("booking").addEventListener("submit", async e => {
   const button = form.querySelector('button[type="submit"]');
   if (button.disabled) return;
   msg.className = "msg";
-  const fields = ["start", "end", "name", "phone"].map(id => document.getElementById(id));
+  const fields = [startDisplay, endDisplay, document.getElementById("name"), document.getElementById("phone")];
+  startEl.value = parseDate(startDisplay.value);
+  endEl.value = parseDate(endDisplay.value);
   fields.forEach(f => f.classList.toggle("bad", !f.value.trim()));
   if (fields.some(f => !f.value.trim())) { msg.textContent = "Popunite sva polja."; return; }
+  if (!startEl.value || !endEl.value) {
+    startDisplay.classList.toggle("bad", !startEl.value);
+    endDisplay.classList.toggle("bad", !endEl.value);
+    msg.textContent = "Unesite važeći datum u formatu dd/mm/yyyy.";
+    return;
+  }
   if (startEl.validity.rangeUnderflow) {
-    startEl.classList.add("bad");
+    startDisplay.classList.add("bad");
     msg.textContent = "Izaberite datum preuzimanja koji nije prošao.";
     return;
   }
   if (!updateTotal()) {
-    startEl.classList.add("bad");
-    endEl.classList.add("bad");
+    startDisplay.classList.add("bad");
+    endDisplay.classList.add("bad");
     msg.textContent = "Datum povratka mora biti posle preuzimanja.";
     return;
   }
