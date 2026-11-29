@@ -1,4 +1,4 @@
-/* SPORTSKA TEMA: crna i crvena. Menjaš samo ove boje da promeniš izgled celog sajta. */
+/* Zajednički izgled i podrazumevana sportska tema. */
 :root {
   color-scheme: dark;
   --bg: #0b0b0d;
@@ -6,11 +6,13 @@
   --ink: #f2f2f4;
   --muted: #9a9aa6;
   --line: #2a2a31;
-  --accent: #e10600;        /* trkačka crvena */
-  --accent-dark: #ff2a1f;
+  --accent: #be2026;
+  --accent-text: #ff8588;
+  --focus: #ff9a9c;
+  --accent-dark: #a91821;
   --green: #3ddc97;
   --radius: 10px;
-  --chrome: #000; --field: #0f0f12; --faint: #5f5f6b; --car-glow: #24242b; --on-accent: #fff;
+  --chrome: #000; --field: #0f0f12; --faint: #a2a2ae; --car-glow: #24242b; --on-accent: #fff;
   --font: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
 }
@@ -19,7 +21,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 108px; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.6; }
 a { color: inherit; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* Naslovi: uska, teška, kosa slova daju osećaj brzine */
 h1, h2, .logo { font-family: var(--display); font-weight: var(--h-weight, 800); font-style: var(--h-style, italic); text-transform: var(--h-case, uppercase); letter-spacing: var(--h-track, .01em); }
@@ -30,12 +32,12 @@ header { position: sticky; top: 0; z-index: 10; background: var(--chrome); borde
 /* Logo je SVG sa currentColor: boja se menja preko --logo (po temi), a ako nije zadata, uzima se --accent */
 .logo svg { display: block; height: 58px; width: 122px; flex-shrink: 0; color: var(--logo, var(--accent)); }
 nav a { margin-left: 24px; text-decoration: none; font-size: .92rem; color: var(--muted); font-weight: 600; transition: color .2s; }
-nav a:hover { color: #fff; }
+nav a:hover { color: var(--ink); text-decoration: underline; }
 
 .btn { display: inline-block; border: 0; cursor: pointer; font: inherit; font-weight: 700; padding: 13px 28px; border-radius: 6px; background: var(--accent); color: var(--on-accent); text-decoration: none; transition: background .2s, transform .2s, box-shadow .2s; }
 .btn:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: var(--btn-shadow, 0 8px 22px rgba(225,6,0,.35)); }
 
-/* Hero: crvena dijagonalna traka iza teksta */
+/* Uvod i rezervacija */
 .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 80px; position: relative; }
 .hero h1 { font-size: var(--h1-size, clamp(2.6rem, 6vw, 4.4rem)); line-height: var(--h1-lh, 1); padding-left: var(--indent, 0px); }
 .hero-text p { margin: 22px 0 32px; color: var(--muted); max-width: 46ch; padding-left: var(--indent, 0px); }
@@ -49,7 +51,7 @@ nav a:hover { color: #fff; }
 label { display: grid; gap: 6px; font-size: .82rem; font-weight: 600; color: var(--muted); }
 input, select { font: inherit; font-weight: 400; color: var(--ink); padding: 11px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); }
 input::placeholder { color: var(--faint); }
-input:focus, select:focus { border-color: var(--accent); outline: none; }
+input:focus, select:focus { border-color: var(--focus); }
 input.bad, select.bad { border-color: var(--err, #ff5a52); }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .total { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); }
@@ -74,7 +76,7 @@ section h2 { font-size: var(--h2-size, 2.2rem); margin-bottom: 22px; }
 .car-img img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .car-body { padding: 8px 20px 20px; display: grid; gap: 4px; flex: 1; }
 .car h3 { font-size: 1.05rem; }
-.cat { font-size: .78rem; color: var(--accent-dark); font-weight: 600; }
+.cat { font-size: .78rem; color: var(--accent-text); font-weight: 600; }
 .specs { display: flex; gap: 12px; font-size: .82rem; color: var(--muted); margin-top: 4px; }
 .car-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
 .price { font-weight: 800; font-size: 1.2rem; }
@@ -90,7 +92,7 @@ footer { background: var(--chrome); border-top: 3px solid var(--accent); padding
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
 footer p { color: var(--muted); font-size: .95rem; }
 footer a { text-decoration: none; }
-footer a:hover { color: var(--accent-dark); }
+footer a:hover { color: var(--accent-text); }
 .demo { margin-top: 32px; font-size: .8rem; color: var(--faint); }
 
 /* Sprečava da forma i tekst izlaze iz ekrana na uskim telefonima (grid deca imaju min-width: auto) */
@@ -100,10 +102,6 @@ input, select { width: 100%; min-width: 0; }
 @media (max-width: 800px) {
   .hero { grid-template-columns: 1fr; padding-top: 44px; padding-bottom: 48px; gap: 36px; }
   nav a { margin-left: 16px; }
-  /* Izbornik tema na telefonu: tanka traka na dnu, a body dobija razmak da ništa ne ostane zaklonjeno */
-  body { padding-bottom: 56px; }
-  .theme-box { left: 0 !important; right: 0 !important; bottom: 0 !important; border-radius: 0 !important; border-width: 1px 0 0 !important; justify-content: center; padding: 8px 12px !important; font-size: .85rem; }
-  .theme-box select { min-height: 38px; width: auto; }
 }
 
 /* Telefoni */
@@ -130,8 +128,131 @@ input, select { width: 100%; min-width: 0; }
 @media (max-width: 400px) { .row { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 
-/* Mali izbornik tema (obriši ga kad izabereš temu: vidi komentar u script.js) */
-.theme-box { position: fixed; right: 16px; bottom: 16px; z-index: 20; display: flex; align-items: center; gap: 8px; background: var(--card); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 8px 6px 14px; font-size: .8rem; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
-.theme-box select { padding: 5px 8px; border-radius: 999px; font-size: .8rem; }
 
 .logo:hover { opacity: .8; }
+
+/* Teme dele raspored, a menjaju paletu, tipografiju i završne detalje. */
+:root[data-theme="plava"] {
+  color-scheme: light;
+  --bg: #eef4fd;
+  --card: #fff;
+  --ink: #122743;
+  --muted: #435873;
+  --line: #ccd8e8;
+  --accent: #1655bf;
+  --accent-dark: #124597;
+  --accent-text: #174c9e;
+  --focus: #194db4;
+  --chrome: #f9fbff;
+  --field: #f7faff;
+  --faint: #536783;
+  --car-glow: #dfeafb;
+  --on-accent: #fff;
+  --green: #08734d;
+  --err: #b42131;
+  --radius: 14px;
+  --display: "Sora", system-ui, sans-serif;
+  --h-weight: 800;
+  --h-style: normal;
+  --h-case: none;
+  --h-track: -.045em;
+  --h1-size: clamp(2.35rem, 5.2vw, 3.8rem);
+  --h1-lh: 1.08;
+  --h2-size: 1.75rem;
+  --panel-h2: 1.3rem;
+  --shadow: 0 16px 44px #173e7320;
+  --btn-shadow: 0 8px 20px #174c9e33;
+  --hover-shadow: 0 12px 28px #173e7326;
+}
+
+:root[data-theme="minimalna"] {
+  color-scheme: light;
+  --bg: #f7f7f2;
+  --card: #fff;
+  --ink: #1c2622;
+  --muted: #46574e;
+  --line: #ced8cf;
+  --accent: #21604d;
+  --accent-dark: #164e3c;
+  --accent-text: #225e48;
+  --focus: #22654e;
+  --chrome: #f7f7f2;
+  --field: #fbfcfa;
+  --faint: #526259;
+  --car-glow: #e7ede6;
+  --on-accent: #fff;
+  --green: #176049;
+  --err: #aa2830;
+  --radius: 20px;
+  --display: "Sora", system-ui, sans-serif;
+  --h-weight: 600;
+  --h-style: normal;
+  --h-case: none;
+  --h-track: -.045em;
+  --h1-size: clamp(2.15rem, 5vw, 3.55rem);
+  --h1-lh: 1.13;
+  --h2-size: 1.65rem;
+  --panel-h2: 1.25rem;
+  --shadow: none;
+  --btn-shadow: none;
+  --hover-shadow: 0 10px 24px #24362914;
+}
+
+:root[data-theme="premium"] {
+  color-scheme: dark;
+  --bg: #0b1222;
+  --card: #151e32;
+  --ink: #fbf5e9;
+  --muted: #b9bdcb;
+  --line: #343e56;
+  --accent: #edc77d;
+  --accent-dark: #f8d99b;
+  --accent-text: #f0cb83;
+  --focus: #ffe09f;
+  --chrome: #090f1c;
+  --field: #0d1629;
+  --faint: #a2acbf;
+  --car-glow: #26334d;
+  --on-accent: #151722;
+  --green: #66e4ad;
+  --err: #ff9396;
+  --radius: 12px;
+  --display: "Playfair Display", Georgia, serif;
+  --h-weight: 700;
+  --h-style: normal;
+  --h-case: none;
+  --h-track: -.025em;
+  --h1-size: clamp(2.45rem, 5.3vw, 4.05rem);
+  --h1-lh: 1.08;
+  --h2-size: 2rem;
+  --panel-h2: 1.45rem;
+  --shadow: 0 20px 52px #0006;
+  --btn-shadow: 0 8px 22px #edc77d33;
+  --hover-shadow: 0 14px 30px #0005;
+}
+
+:root[data-theme]:not([data-theme="sport"]) header,
+:root[data-theme]:not([data-theme="sport"]) footer { border-width: 1px; border-color: var(--line); }
+:root[data-theme="plava"] .hero { background: radial-gradient(ellipse at 20% 40%, #dce9fc, transparent 65%); }
+:root[data-theme="minimalna"] .btn, :root[data-theme="minimalna"] .chip { border-radius: 999px; }
+:root[data-theme="minimalna"] .panel { border-top-width: 1px; }
+:root[data-theme="premium"] .hero { background: radial-gradient(ellipse at 18% 42%, #24304b, transparent 65%); }
+:root[data-theme="premium"] .why > div { border-left-width: 1px; }
+
+.theme-box { gap: 6px; min-width: 0; }
+.theme-box select { width: auto; }
+.theme-box select, .panel input, .panel select, .btn, .chip { min-height: 44px; }
+.panel input, .panel select { font-size: 1rem; }
+.btn:disabled { cursor: wait; opacity: .72; transform: none; }
+.panel .msg:not(.ok) { color: var(--err, #ff9396); }
+.hero h1 { text-wrap: balance; }
+.car-foot, .specs { flex-wrap: wrap; }
+.car-foot { gap: 8px 12px; }
+.total { flex-wrap: wrap; gap: 4px 12px; }
+footer a { text-decoration: underline; text-underline-offset: .2em; }
+
+
+@media (max-width: 360px) {
+  nav a { font-size: .8rem; padding-inline: 6px; }
+  .fleet, .why { grid-template-columns: minmax(0, 1fr); }
+}
