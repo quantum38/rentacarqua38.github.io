@@ -68,7 +68,7 @@ section h2 { font-size: var(--h2-size, 2.2rem); margin-bottom: 22px; }
 .chip.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 .fleet { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
-.car { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, border-color .25s, box-shadow .25s; animation: rise .5s ease both; }
+.car { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, border-color .25s, box-shadow .25s; }
 .car:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--hover-shadow, 0 14px 30px rgba(225,6,0,.15)); }
 .car-img { padding: 22px 28px 8px; background: radial-gradient(circle at 50% 100%, var(--car-glow), transparent 70%); }
 .car-img svg { width: 100%; height: 70px; }
@@ -255,4 +255,24 @@ footer a { text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 360px) {
   nav a { font-size: .8rem; padding-inline: 6px; }
   .fleet, .why { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Postepeno otkrivanje sadržaja pri ulasku u vidljivo polje. */
+@keyframes scroll-reveal {
+  from { opacity: .55; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 85%) {
+    #vozila > h2, .car, .why > div, .location-map {
+      animation: scroll-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+
+    .car:focus-within, .location-map:focus-within {
+      animation: none;
+    }
+  }
 }
