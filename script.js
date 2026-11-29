@@ -71,9 +71,12 @@ function updateTotal() {
 [select, startEl, endEl].forEach(el => el.addEventListener("change", updateTotal));
 startEl.addEventListener("change", () => { endEl.min = startEl.value || today; });
 
-// 7. Priprema zahteva za slanje iz aplikacije za mejl
-document.getElementById("booking").addEventListener("submit", e => {
+// 7. Slanje zahteva za rezervaciju preko Formspree
+document.getElementById("booking").addEventListener("submit", async e => {
   e.preventDefault();
+  const form = e.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  if (button.disabled) return;
   msg.className = "msg";
   const fields = ["start", "end", "name", "phone"].map(id => document.getElementById(id));
   fields.forEach(f => f.classList.toggle("bad", !f.value.trim()));
@@ -90,18 +93,36 @@ document.getElementById("booking").addEventListener("submit", e => {
     return;
   }
 
-  const subject = encodeURIComponent("Dnd X — zahtev za rezervaciju");
-  const body = encodeURIComponent([
-    "Vozilo: " + select.value,
-    "Preuzimanje: " + startEl.value,
-    "Povratak: " + endEl.value,
-    "Ime i prezime: " + fields[2].value.trim(),
-    "Telefon: " + fields[3].value.trim(),
-    "Ukupna cena: " + totalEl.textContent
-  ].join("\r\n"));
+  const request = {
+    _subject: "Dnd X — zahtev za rezervaciju",
+    "Vozilo": select.value,
+    "Preuzimanje": startEl.value,
+    "Vraćanje": endEl.value,
+    "Ime i prezime": fields[2].value.trim(),
+    "Telefon": fields[3].value.trim(),
+    "Ukupna cena": totalEl.textContent
+  };
 
-  msg.textContent = "Pregledajte zahtev u aplikaciji za mejl i tamo kliknite Pošalji.";
-  window.location.href = "mailto:tomica.medan@gmail.com?subject=" + subject + "&body=" + body;
+  button.disabled = true;
+  msg.textContent = "Slanje zahteva…";
+  try {
+    const response = await fetch("https://formspree.io/f/xgakjweo", {
+      method: "POST",
+      headers: { "Accept": "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify(request)
+    });
+    if (!response.ok) throw new Error("Formspree nije prihvatio zahtev.");
+
+    form.reset();
+    endEl.min = today;
+    updateTotal();
+    msg.className = "msg ok";
+    msg.textContent = "Zahtev je poslat. Kontaktiraćemo vas radi potvrde rezervacije.";
+  } catch {
+    msg.textContent = "Zahtev nije poslat. Pokušajte ponovo ili nas pozovite.";
+  } finally {
+    button.disabled = false;
+  }
 });
 
 renderFleet("Svi");
