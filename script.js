@@ -127,15 +127,20 @@ document.getElementById("booking").addEventListener("submit", async e => {
 
 renderFleet("Svi");
 
-// 8. IZBORNIK TEMA. Služi samo da uporediš teme. Kad izabereš, obriši ovaj deo,
-//    obriši .theme-box iz style.css i u index.html ostavi samo jedan <link> za temu.
-const themes = { "Sportska": "sport", "Korporativna": "plava", "Minimalistička": "minimalna", "Premium": "premium" };
-const themeLink = document.getElementById("theme");
-const box = document.createElement("label");
-box.className = "theme-box";
-box.innerHTML = "Tema <select>" + Object.keys(themes).map(n => `<option value="${themes[n]}">${n}</option>`).join("") + "</select>";
-document.body.appendChild(box);
-const picker = box.querySelector("select");
-function setTheme(file) { themeLink.href = `themes/${file}.css`; picker.value = file; try { localStorage.setItem("theme", file); } catch (e) {} }
-picker.addEventListener("change", () => setTheme(picker.value));
-try { const saved = localStorage.getItem("theme"); if (saved) setTheme(saved); } catch (e) {}
+// 8. Izbor izgleda sajta
+const picker = document.getElementById("theme-picker");
+const root = document.documentElement;
+const themeColor = document.querySelector('meta[name="theme-color"]');
+
+function applyTheme(theme) {
+  root.dataset.theme = theme;
+  themeColor.content = getComputedStyle(root).getPropertyValue("--chrome").trim();
+}
+
+picker.value = root.dataset.theme || "sport";
+applyTheme(picker.value);
+picker.closest("label").hidden = false;
+picker.addEventListener("change", () => {
+  applyTheme(picker.value);
+  try { localStorage.setItem("theme", picker.value); } catch {}
+});
